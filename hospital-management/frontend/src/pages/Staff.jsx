@@ -15,28 +15,28 @@ import {
 } from "../components/ui";
 
 export default function Staff() {
-  const { user } = useAuth();
-  const resource = useResource("/users");
-  const [role, setRole] = useState("");
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-  async function changeStatus(staff) {
-    if (
-      staff.isActive &&
-      !window.confirm(
-        `Deactivate ${staff.displayName}? Their sessions will be revoked.`,
-      )
-    )
-      return;
-    setError("");
-    setBusy(true);
-    try {
-      await api(`/users/${staff.id}/status`, {
-        method: "PATCH",
-        body: { isActive: !staff.isActive },
-      });
-      resource.reload();
-    } catch (failure) {
+  // const { user } = useAuth();
+  // const resource = useResource("/users");
+  // const [role, setRole] = useState("");
+  // const [error, setError] = useState("");
+  // const [busy, setBusy] = useState(false);
+  // async function changeStatus(staff) {
+  //   if (
+  //     staff.isActive &&
+  //     !window.confirm(
+  //       `Deactivate ${staff.displayName}? Their sessions will be revoked.`,
+  //     )
+  //   )
+  //     return;
+  //   setError("");
+  //   setBusy(true);
+  //   try {
+  //     await api(`/users/${staff.id}/status`, {
+  //       method: "PATCH",
+  //       body: { isActive: !staff.isActive },
+  //     });
+  //     resource.reload();
+  //   } catch (failure) {
       setError(failure.message);
     } finally {
       setBusy(false);
