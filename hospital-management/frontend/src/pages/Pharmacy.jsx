@@ -17,14 +17,14 @@ import {
   today,
 } from "../components/ui";
 
-// function Billing({ medicines, onSaved }) {
-//   const pendingSale = useRef(null);
-//   const [page, setPage] = useState(1);
-//   const [receipt, setReceipt] = useState(null);
-//   const bills = useResource(`/bills?page=${page}&limit=20`);
-//   return (
-//     <>
-//       <Panel
+function Billing({ medicines, onSaved }) {
+  const pendingSale = useRef(null);
+  const [page, setPage] = useState(1);
+  const [receipt, setReceipt] = useState(null);
+  const bills = useResource(`/bills?page=${page}&limit=20`);
+  return (
+    <>
+      <Panel
         title="Create a medicine bill"
         description="The server calculates the total and deducts stock in one database transaction."
       >
